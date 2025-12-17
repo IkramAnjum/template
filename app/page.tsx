@@ -1,65 +1,55 @@
-import Image from "next/image";
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ArrowRight, Zap, Shield, TrendingUp } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="container mx-auto px-4">
+      <section className="text-center py-20 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        <div className="inline-block mb-4 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium animate-in fade-in slide-in-from-top-4 duration-700">
+          ✨ Welcome to the Future
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-primary via-purple-500 to-primary bg-clip-text text-transparent animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-100">
+          Build Amazing Things
+        </h1>
+        <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+          Create powerful applications with our modern, scalable platform. 
+          Fast, secure, and designed for growth.
+        </p>
+        <div className="flex gap-4 justify-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
+          <Button size="lg" className="group">
+            Get Started
+            <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </Button>
+          <Button size="lg" variant="outline">
+            Learn More
+          </Button>
         </div>
-      </main>
+      </section>
+
+      <section className="py-20 grid md:grid-cols-3 gap-6">
+        {[
+          { icon: Zap, title: 'Lightning Fast', desc: 'Optimized performance for instant results', delay: 0 },
+          { icon: Shield, title: 'Enterprise Security', desc: 'Bank-level encryption and protection', delay: 100 },
+          { icon: TrendingUp, title: 'Infinitely Scalable', desc: 'Grows seamlessly with your needs', delay: 200 }
+        ].map((feature, i) => (
+          <Card 
+            key={i}
+            className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 animate-in fade-in slide-in-from-bottom-4 duration-1000"
+            style={{ animationDelay: `${feature.delay}ms` }}
+          >
+            <CardHeader>
+              <div className="mb-4 inline-block p-3 rounded-lg bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300">
+                <feature.icon className="h-6 w-6" />
+              </div>
+              <CardTitle className="group-hover:text-primary transition-colors">
+                {feature.title}
+              </CardTitle>
+              <CardDescription>{feature.desc}</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
+      </section>
     </div>
   );
 }
